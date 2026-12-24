@@ -2,7 +2,7 @@ name: Run Python Examples
 
 on:
   push:
-    branches: [ main ]
+    branches: ['codex/s19-**']
   pull_request:
     branches: [ main ]
   schedule:
@@ -12,6 +12,8 @@ on:
 
 jobs:
   test:
+    env:
+      PIP_CONSTRAINT: /tmp/examples-constraints.txt
 
     runs-on: ubuntu-latest
 
@@ -23,6 +25,7 @@ jobs:
         python-version: 3.8
     - name: Install PyTorch
       run: |
+        echo "numpy<2" > /tmp/examples-constraints.txt
         python -m pip install --upgrade pip
         # Install CPU-based pytorch
         pip install --pre torch torchvision -f https://download.pytorch.org/whl/nightly/cpu/torch_nightly.html
